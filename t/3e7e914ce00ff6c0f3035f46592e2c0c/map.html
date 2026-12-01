@@ -41,7 +41,7 @@ details.filters{border:2px solid #1557b0;border-radius:12px;padding:8px 12px;mar
 </style></head><body><div class="wrap">
 
 <section id="home">
-<h1>Your housing</h1><div class="small">Updated December 1, 2026, 11:59 AM ET</div>
+<h1>Your housing</h1><div class="small">Updated December 1, 2026, 12:40 PM ET</div>
 <h2>Your next steps</h2><div id="todolist"></div>
 <h2>Places to live</h2>
 <nav class="more"><button class="btn" data-s="places">Places to live</button></nav>
@@ -115,8 +115,8 @@ function card(p,i){const c=p.crime||{};return `<div class="place" id="pl${i}">
 function drawPlaces(){const rows=filtered();$("nplaces").textContent=rows.length+" places";
  if(view==="list"){$("plist").innerHTML=rows.slice(0,shown).map(p=>card(p,D.places.indexOf(p))).join("");$("pmore").style.display=rows.length>shown?"":"none"}
  else drawMap(rows)}
-function needMap(){return map?Promise.resolve():new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="leaflet.css";l.integrity=D.sri.lcss;l.crossOrigin="anonymous";document.head.appendChild(l);
- const s=document.createElement("script");s.src="leaflet.js";s.integrity=D.sri.ljs;s.crossOrigin="anonymous";s.onerror=no;s.onload=()=>{map=L.map("map").setView(D.tang,12);
+function needMap(){return map?Promise.resolve():new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="leaflet.css";document.head.appendChild(l);
+ const s=document.createElement("script");s.src="leaflet.js";s.onerror=no;s.onload=()=>{map=L.map("map").setView(D.tang,12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
   L.circleMarker(D.tang,{radius:14,color:"#fff",weight:3,fillColor:"#c00",fillOpacity:1}).addTo(map).bindTooltip("Bryce",{permanent:true,direction:"right",className:"me"});ok()};document.head.appendChild(s)})}
 const COL={"Senior building (HUD)":"#0a6b2c","Public housing":"#1557b0","Tax-credit":"#d97706","Market rate":"#7b2cbf"};
@@ -136,7 +136,7 @@ document.addEventListener("click",ev=>{const m=ev.target.closest(".onmap");if(!m
 /* papers: decrypt, and write today's date on your date lines */
 document.addEventListener("click",ev=>{const o=ev.target.closest(".op");if(o)openDoc(o.dataset.t,o)});
 let LIB=null;
-const lib=()=>LIB||(LIB=new Promise((ok,no)=>{const s=document.createElement("script");s.src="pdf-lib.min.js";s.integrity=D.sri.pdf;s.crossOrigin="anonymous";s.onload=()=>ok(window.PDFLib);s.onerror=no;document.head.appendChild(s)}));
+const lib=()=>LIB||(LIB=new Promise((ok,no)=>{const s=document.createElement("script");s.src="pdf-lib.min.js";s.onload=()=>ok(window.PDFLib);s.onerror=no;document.head.appendChild(s)}));
 const today=()=>{const t=new Date();return String(t.getMonth()+1).padStart(2,"0")+"/"+String(t.getDate()).padStart(2,"0")+"/"+t.getFullYear()};
 async function dated(rel,bytes){const sp=D.spots[rel];if(!sp)return bytes;
  try{const L_=await lib();const pdf=await L_.PDFDocument.load(bytes,{ignoreEncryption:true});const f=await pdf.embedFont(L_.StandardFonts.Helvetica);
