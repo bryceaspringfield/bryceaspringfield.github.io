@@ -36,12 +36,36 @@ details.filters{border:2px solid #1557b0;border-radius:12px;padding:8px 12px;mar
 .leaflet-control-zoom a{width:48px!important;height:48px!important;line-height:46px!important;font-size:30px!important}
 .leaflet-container .leaflet-popup-content{font-size:19px!important;line-height:1.45;min-width:230px} .leaflet-popup-content b{font-size:21px} .leaflet-container{font-size:18px!important}
 .leaflet-popup-content .btn{color:#fff;font-size:18px;padding:9px 14px;margin:8px 6px 0 0} .leaflet-popup-content .btn.alt{color:#1557b0}
-.leaflet-tooltip.me{font-size:18px;font-weight:700}
+.pin{background:none;border:0} .pinwrap{display:flex;align-items:flex-start;gap:6px;white-space:nowrap}.pinwrap i,.lp{display:inline-block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);flex:none}.lp{width:18px;height:18px;vertical-align:-3px;margin-right:8px;border-width:2px}.pinwrap b{font-size:18px;font-weight:800;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;margin-top:2px}
 .pager{text-align:center}
+
+body{background:#f4f6fa;color:#1c2433;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.wrap{max-width:960px}
+h2{border:0;font-size:30px;color:#123a7a;margin:22px 0 10px}
+#places>h2{display:none}
+.hero{background:linear-gradient(135deg,#1557b0,#0d8a6a);color:#fff;border-radius:20px;padding:22px 24px;margin:6px 0 16px;box-shadow:0 6px 20px rgba(21,87,176,.25)}
+.hero h1{margin:0;font-size:34px;color:#fff}.hero p{margin:6px 0 0;font-size:19px;opacity:.95}
+.info{background:#fff;border-left:6px solid #0d8a6a;border-radius:12px;padding:12px 16px;font-size:17px;color:#3a4558;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tabs{background:#e3e9f3;padding:6px;border-radius:16px;gap:6px}
+.tabs button{border:0;border-radius:12px;background:transparent;color:#123a7a;font-size:22px;padding:14px;cursor:pointer;transition:background .15s}
+.tabs button.on{background:#fff;color:#1557b0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.legend{gap:8px}.legend div{background:#fff;border-radius:999px;padding:6px 14px 6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:18px}
+details.filters{background:#fff;border:0;border-radius:16px;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+details.filters summary{list-style:none;font-size:22px}details.filters summary::before{content:"\25B8  "}
+.fgrid select{border:2px solid #c9d4e6;border-radius:10px;background:#f9fbff}
+#nplaces{font-size:20px;font-weight:700;color:#123a7a;margin:14px 2px 8px}
+#map{border:0;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.place{background:#fff;border:0;border-radius:18px;padding:16px 18px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.place h3{color:#123a7a}.place .rent{font-size:28px;margin:6px 0}
+.type{border-radius:999px;padding:3px 12px;color:#fff!important}
+.facts{background:#f6f8fc;border-radius:12px;padding:10px 12px}
+.btn{border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.12)}.btn.alt{box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:16px!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
+.leaflet-container .leaflet-popup-content .btn{display:block;text-align:center;margin:8px 0 0}
 </style></head><body><div class="wrap">
 
 <section id="home">
-<h1>Your housing</h1><div class="small">Updated December 1, 2026, 12:40 PM ET</div>
+<h1>Your housing</h1><div class="small">Updated December 1, 2026, 12:55 PM ET</div>
 <h2>Your next steps</h2><div id="todolist"></div>
 <h2>Places to live</h2>
 <nav class="more"><button class="btn" data-s="places">Places to live</button></nav>
@@ -50,7 +74,8 @@ details.filters{border:2px solid #1557b0;border-radius:12px;padding:8px 12px;mar
 
 <section id="places"><div class="back"><button class="btn alt small bk">&larr; Back</button></div>
  <h2>Places to live</h2>
- <p class="small">Distances are from Bryce at Tang Hall, MIT. In senior buildings and public housing you pay 30% of your income,
+ <div class="hero"><h1>Places to live</h1><p>Affordable homes near Bryce in Greater Boston. Tap a dot on the map, or switch to the list.</p></div>
+ <p class="small info">Distances are from Bryce at Tang Hall, MIT. In senior buildings and public housing you pay 30% of your income,
  about $595 a month. Crime is reports a year per 1,000 residents in 2025 (violent: murder, rape, robbery, serious assault; petty: theft, break-ins, car theft), for the smallest area with data.</p>
  <div class="tabs"><button id="vMap">Map</button><button id="vList" class="on">List</button></div>
  <div class="legend" id="legend"></div>
@@ -102,7 +127,7 @@ function filtered(){const g=i=>$(i).value, types=[...document.querySelectorAll("
 const fact=(t,v)=>v===""||v==null?"":`<div><b>${t}</b>${v}</div>`;
 function card(p,i){const c=p.crime||{};return `<div class="place" id="pl${i}">
  ${p.photos.length?`<div class="photos">${p.photos.map(u=>`<img loading="lazy" src="${esc(u)}" alt="">`).join("")}</div>`:""}
- <h3>${esc(p.name)}</h3><span class="type">${esc(p.type)}</span> <span class="small">${esc(p.addr)}</span>
+ <h3>${esc(p.name)}</h3><span class="type" style="background:${COL[p.type]||'#555'}">${esc(p.type)}</span> <span class="small">${esc(p.addr)}</span>
  <div class="rent">${money(p.rent)} a month <span class="small">${p.rent_note==="at most"?"at most":p.rent_note==="asking"?"asking":"(30% of your income)"}</span></div>
  <div class="facts">${fact("From Bryce",p.mi+" miles")}${fact("Nearest T",`${esc(p.station)} (${p.lines.join(", ")}), ${p.station_mi} mi`)}
  ${fact("Violent crime",c.violent!=null?c.violent.toFixed(1)+` <span class="small">(${esc(c.area)})</span>`:"")}${fact("Petty crime",c.petty!=null?c.petty.toFixed(1):"")}
@@ -118,9 +143,9 @@ function drawPlaces(){const rows=filtered();$("nplaces").textContent=rows.length
 function needMap(){return map?Promise.resolve():new Promise((ok,no)=>{const l=document.createElement("link");l.rel="stylesheet";l.href="leaflet.css";document.head.appendChild(l);
  const s=document.createElement("script");s.src="leaflet.js";s.onerror=no;s.onload=()=>{map=L.map("map").setView(D.tang,12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(map);
-  L.circleMarker(D.tang,{radius:14,color:"#fff",weight:3,fillColor:"#c00",fillOpacity:1}).addTo(map).bindTooltip("Bryce",{permanent:true,direction:"right",className:"me"});ok()};document.head.appendChild(s)})}
+  [[D.tang,"Bryce (home)","#c62828"],[[42.36125,-71.08385],"Bryce (work, MIT Sloan E62)","#263238"]].forEach(([ll,t,c])=>L.marker(ll,{zIndexOffset:1000,icon:L.divIcon({className:"pin",html:`<div class="pinwrap"><i style="background:${c}"></i><b style="color:${c}">${t}</b></div>`,iconSize:null,iconAnchor:[14,34]})}).addTo(map));ok()};document.head.appendChild(s)})}
 const COL={"Senior building (HUD)":"#0a6b2c","Public housing":"#1557b0","Tax-credit":"#d97706","Market rate":"#7b2cbf"};
-$("legend").innerHTML=TYPES.map(t=>`<div><span style="background:${COL[t]}"></span>${t}</div>`).join("")+`<div><span style="background:#c00"></span>Bryce</div>`;
+$("legend").innerHTML=TYPES.map(t=>`<div><span style="background:${COL[t]}"></span>${t}</div>`).join("")+`<div><i class="lp" style="background:#c62828"></i>Bryce (home)</div><div><i class="lp" style="background:#263238"></i>Bryce (work)</div>`;
 function drawMap(rows){$("plist").innerHTML="";$("pmore").style.display="none";return needMap().then(()=>{if(layer)layer.remove();layer=L.layerGroup().addTo(map);mk=new Map();
  rows.forEach(p=>mk.set(p,L.circleMarker([p.lat,p.lon],{radius:11,weight:2,color:"#fff",fillColor:COL[p.type],fillOpacity:.95}).addTo(layer)
   .bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.type)}<br><b style="color:#0a6b2c">${money(p.rent)} a month</b><br>${p.mi} miles from Bryce<br>Nearest T: ${esc(p.station)}, ${p.station_mi} mi<br>${p.phone?`<a class="btn" href="${tel(p.phone)}">Call ${esc(p.phone)}</a>`:""}<a class="btn alt" href="${esc(p.route)}" target="_blank" rel="noreferrer">Directions to Bryce</a><a class="btn alt" href="${esc(p.link)}" target="_blank" rel="noreferrer">See it on Google Maps</a>`,{maxWidth:330})));
