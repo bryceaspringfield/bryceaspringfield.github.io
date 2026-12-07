@@ -28,3 +28,8 @@ bundle exec jekyll serve
 
 - Jekyll builds the site with the [al-folio theme](https://github.com/alshedivat/al-folio). See the [MIT license](LICENSE).
 - The [deploy workflow](.github/workflows/deploy.yml) publishes site changes from `main` to `gh-pages`.
+
+## License
+
+- [PolyForm Noncommercial 1.0.0](LICENSE.md): people, nonprofits, schools, public research, and government bodies may use, copy, change, and share it; commercial use is not allowed.
+- Credit is appreciated but not required.
