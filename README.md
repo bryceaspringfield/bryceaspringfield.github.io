@@ -1,7 +1,30 @@
-# bryceaspringfield.github.io
+# Bryce A. Springfield
 
-Personal academic website of Bryce A. Springfield, built with Jekyll and the [al-folio](https://github.com/alshedivat/al-folio) theme (MIT license, `LICENSE`).
+Personal academic website with publications, research projects, a CV, and news.
 
-- Pages: `_pages/` (about, publications, projects, CV, news).
-- CV data: `_data/cv.yml`. Publications: `_bibliography/papers.bib`. News items: `_news/`. Projects: `_projects/`.
-- The `Deploy site` GitHub Action builds the site on every push to `main` and publishes it to the `gh-pages` branch.
+![Homepage with a biography, navigation, and news](docs/images/homepage.png)
+
+[Visit the website](https://bryceaspringfield.github.io/)
+
+## Run locally
+
+Use Ruby and Bundler from the repository root.
+
+```bash
+bundle install
+bundle exec jekyll serve
+```
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `_pages/` | About, publications, projects, CV, and news pages |
+| `_bibliography/papers.bib` | Publication entries |
+| `_data/cv.yml` | CV data |
+| `_projects/`, `_news/` | Project pages and news items |
+
+## Publishing
+
+- Jekyll builds the site with the [al-folio theme](https://github.com/alshedivat/al-folio). See the [MIT license](LICENSE).
+- The [deploy workflow](.github/workflows/deploy.yml) publishes site changes from `main` to `gh-pages`.
