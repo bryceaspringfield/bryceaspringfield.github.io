@@ -88,7 +88,7 @@ details.morechoices{margin-top:14px;border-top:1px solid #dde3ee;padding-top:10p
 </style></head><body><div class="wrap">
 
 <section id="home">
-<h1>Your housing</h1><div class="small">Updated December 13, 2026, 1:18 AM ET</div>
+<h1>Your housing</h1><div class="small">Updated December 13, 2026, 1:25 AM ET</div>
 <h2>Your next steps</h2><div id="todolist"></div>
 <h2>Places to live</h2>
 <nav class="more"><button class="btn" data-s="places">Places to live</button></nav>
@@ -154,7 +154,7 @@ const pkey=p=>p.name+"|"+p.addr;let CALLED=JSON.parse(localStorage.called||"{}")
 const called=p=>!!CALLED[pkey(p)];
 document.addEventListener("click",ev=>{const b=ev.target.closest(".calledbtn");if(!b)return;const p=D.places[+b.dataset.i],k=pkey(p);if(CALLED[k])delete CALLED[k];else CALLED[k]=new Date().toISOString().slice(0,10);localStorage.called=JSON.stringify(CALLED);drawPlaces()});
 const todo=p=>{const ph=p.phone?`Call ${esc(p.phone)}.`:p.email?"Send an email (press Email below).":"Open the website below.";
- const say=p.type==="Market rate"?"Ask: \"Is it still available? When can I see it?\"":"Say: \"I am 65 and disabled. Can I get on the waitlist for a one-bedroom?\"";
+ const say=p.type==="Market rate"?"Ask: \"Is it still available? When can I see it?\"":"Say: \"I am a senior, and disabled. Can I get on the waitlist for a one-bedroom?\"";
  return `<div class="todo"><b>What to do</b>${ph} ${say}</div>`};
 const ST=D.state,BE=D.bench||{};
 $("fRent").innerHTML=[30,50,70,90,100].map(x=>`<option value="${Math.round(D.inc*x/100)}"${x==70?" selected":""}>${x}% of income (${money(Math.round(D.inc*x/100))})</option>`).join("");
