@@ -3,3 +3,5 @@ Disallow: /t/
 Disallow: /housing/
 
 Sitemap: https://bryceaspringfield.github.io/sitemap.xml
+Sitemap: https://bryceaspringfield.github.io/horizon/sitemap.xml
+Sitemap: https://bryceaspringfield.github.io/open-coupons/sitemap.xml
