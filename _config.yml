@@ -296,6 +296,14 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  - scope:
+      path: "housing"
+    values:
+      sitemap: false
+  - scope:
+      path: "t"
+    values:
+      sitemap: false
 
 sass:
   style: compressed
