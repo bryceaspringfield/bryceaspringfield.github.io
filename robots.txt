@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /t/
+Disallow: /housing/
 
 Sitemap: https://bryceaspringfield.github.io/sitemap.xml
